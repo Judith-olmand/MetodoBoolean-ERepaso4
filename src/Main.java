@@ -1,13 +1,49 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int contador = 0;
+
+        while(contador < 5){
+            try {
+                System.out.println("Escriba un número");
+                int numero = sc.nextInt();
+                sc.nextLine();
+                if (numero > 1){
+                    contador++;
+                    boolean resultado = numeroPrimo(numero);
+                    if(resultado == true){
+                        System.out.println("El número " + numero + " es primo");
+                    } else {
+                        System.out.println("El número " + numero + " no es primo");
+                    }
+                }else {
+                    System.out.println("Para comprobar si es primo ha de ser mayor que 1");
+                }
+
+
+            }catch (InputMismatchException ex){
+                System.err.println("El valor introducido no es valido");
+                sc.nextLine();
+            }
+        }
+
+
+    }
+
+    public static Boolean numeroPrimo(int numero){
+        int divisores = 0;
+        for (int i = 1; i <= numero; i++) {
+            if (numero % i == 0) {
+                divisores++;
+            }
+        }
+        if (divisores == 2){
+            return true;
+        }else {
+            return false;
+        }
+    }
 }
